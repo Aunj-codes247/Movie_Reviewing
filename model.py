@@ -25,9 +25,15 @@ class user(db.Model):
 
     def verify_password(self, password):
         return check_password_hash(self.hash_password, password)
+
 class save(db.Model):
 
     id = db.Column(db.Integer, primary_key = True)
     movie_id = db.Column(db.String(24), nullable = True)
     user_id = db.Column(db.Integer, nullable = True)
     Rating = db.Column(db.Integer, nullable = True)
+
+
+    def same_movie(self, movie_id):
+
+        return self.movie_id == movie_id

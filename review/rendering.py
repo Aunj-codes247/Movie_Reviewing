@@ -1,7 +1,7 @@
 import requests
 import os
 from dotenv import load_dotenv
-from flask import Blueprint, render_template, request, session
+from flask import Blueprint, render_template, request, session, redirect
 from model import save, db
 
 rendering = Blueprint("rendering", __name__ , template_folder="templates", static_folder="static")
@@ -17,7 +17,12 @@ def movies():
         movie_review = request.form.get('rating')
         user_id = session.get('user_id')
         movie_id = request.form.get('movie_id')
-        if movie_review and user_id and movie_id:
+        reviewed = save.query.filter_by(user_id = user_id).first()
+
+        if reviewed and reviewed.same_movie(movie_id):
+            return render_template("rendering.html", message = "you have already posted review on this " )
+        else:
+         if movie_review and user_id and movie_id:
             lst = save(Rating= movie_review, user_id = user_id , movie_id = movie_id )
             db.session.add(lst)
             db.session.commit()
