@@ -29,7 +29,12 @@
             <button type="submit" name="rating" value="5">5</button>
 
         </form>
-          
+         {% set avg = avg_rating.get(movie.imdbID) %}
+        {% if avg %}
+            <p>Average Rating: <h3>{{ avg }} / 5</h3></p>
+        {% else %}
+            <p>No ratings yet</p>
+        {% endif %}
         
         {% else %}
            <span>no poster available</span>
