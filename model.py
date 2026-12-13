@@ -37,3 +37,7 @@ class save(db.Model):
     def same_movie(self, movie_id):
 
         return self.movie_id == movie_id
+class user_fav_movies(db.Model):
+    id  = db.Column(db.Integer, primary_key = True)
+    movie_id = db.Column(db.String(24), nullable = True)
+    user_id = db.Column(db.Integer, nullable = True)

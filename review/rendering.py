@@ -2,7 +2,7 @@ import requests
 import os
 from dotenv import load_dotenv
 from flask import Blueprint, render_template, request, session, redirect
-from model import save, db
+from model import save, db,user_fav_movies
 from sqlalchemy import func
 rendering = Blueprint("rendering", __name__ , template_folder="templates", static_folder="static")
 
@@ -27,19 +27,23 @@ def movies():
         movie_review = request.form.get('rating')
         user_id = session.get('user_id')
         movie_id = request.form.get('movie_id')
+        fav_movie = request.form.get('fav_movie')
 
 
         
-        reviewed = save.query.filter_by(user_id = user_id, movie_id = movie_id).all()
+        if movie_review and user_id and movie_id:
+            reviewed = save.query.filter_by(user_id=user_id, movie_id=movie_id).all()
+            if reviewed:
+                return render_template("rendering.html", posts=movie_list, avg_rating=avg_rating, message="you have already posted review on this ")
+            else:
+                lst = save(Rating=movie_review, user_id=user_id, movie_id=movie_id)
+                db.session.add(lst)
+                db.session.commit()
 
-        if reviewed:
-            return render_template("rendering.html", posts = movie_list,message = "you have already posted review on this " )
-        else:
-         if movie_review and user_id and movie_id:
-            lst = save(Rating= movie_review, user_id = user_id , movie_id = movie_id )
-            db.session.add(lst)
-            db.session.commit()
-
+        if fav_movie and user_id and movie_id:
+           crz = user_fav_movies(movie_id = movie_id, user_id = user_id)
+           db.session.add(crz)
+           db.session.commit()
 
         # movie_list = data.get("Search", [])
 
