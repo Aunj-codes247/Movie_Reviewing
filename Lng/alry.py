@@ -24,10 +24,19 @@ def signin():
             
             return redirect(url_for("home"))
 
+    return render_template("signin.html")
+
            
 
-    else:
-          message = "you are a fool"
+#     else:
+#           message = "you are a fool"
+
+@alry.route("/logout", methods = ["POST", "GET"])
+def logout():
+
+    session.pop('user_id',None)
+
+    return redirect(url_for("home"))
 
       
 
